@@ -141,7 +141,18 @@ function makeCard(stream) {
       play.hidden = true;
       activePlayerLabel.hidden = true;
 
-      if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      const userAgent = navigator.userAgent;
+      const isIOS =
+        /iPhone|iPad|iPod/i.test(userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isSafari =
+        /Safari/i.test(userAgent) &&
+        !/Chrome|Chromium|CriOS|Edg|OPR|Firefox/i.test(userAgent);
+      const supportsNativeHls =
+        video.canPlayType("application/vnd.apple.mpegurl") !== "" &&
+        (isIOS || isSafari);
+
+      if (supportsNativeHls) {
         video.src = url;
         await video.play();
       } else {
@@ -158,11 +169,18 @@ function makeCard(stream) {
           const status = Number(
             data.response?.code ?? data.networkDetails?.status,
           );
+          const failureDetails = data.details || data.type || "unknown";
+          console.error("Fatal HLS playback error", {
+            type: data.type,
+            details: failureDetails,
+            status: Number.isFinite(status) ? status : null,
+            message: data.error?.message || null,
+          });
           showPlaybackError(
             error,
             status === 401 || status === 403
               ? `FreeTV ${text.unauthorized} (HTTP ${status}).`
-              : text.hlsError,
+              : `${text.hlsError} (${failureDetails})`,
             playback.watchUrl || stream.watchUrl,
           );
           video.hidden = true;
