@@ -12,7 +12,6 @@ const text = {
   play: "\u05e0\u05d2\u05df \u05e9\u05d9\u05d3\u05d5\u05e8",
   watch: "\u05e6\u05e4\u05d4 \u05d1\u05e9\u05d9\u05d3\u05d5\u05e8",
   press: "\u05dc\u05d7\u05e5 \u05dc\u05d4\u05e4\u05e2\u05dc\u05d4",
-  openFreeTv: "\u05e4\u05ea\u05d9\u05d7\u05d4 \u05d1\u05beFreeTV",
   channels: "\u05e2\u05e8\u05d5\u05e6\u05d9\u05dd",
   none: "\u05dc\u05d0 \u05e0\u05de\u05e6\u05d0\u05d5 \u05e9\u05d9\u05d3\u05d5\u05e8\u05d9\u05dd \u05de\u05ea\u05d0\u05d9\u05de\u05d9\u05dd.",
   loadError:
@@ -181,7 +180,6 @@ function makeCard(stream) {
             status === 401 || status === 403
               ? `FreeTV ${text.unauthorized} (HTTP ${status}).`
               : `${text.hlsError} (${failureDetails})`,
-            playback.watchUrl || stream.watchUrl,
           );
           video.hidden = true;
           play.hidden = false;
@@ -190,7 +188,7 @@ function makeCard(stream) {
       }
     } catch (failure) {
       console.error("Failed to load playback:", failure);
-      showPlaybackError(error, text.loadPlayback, stream.watchUrl);
+      showPlaybackError(error, text.loadPlayback);
       video.hidden = true;
       play.hidden = false;
       play.disabled = false;
@@ -199,18 +197,8 @@ function makeCard(stream) {
   return card;
 }
 
-function showPlaybackError(node, message, watchUrl) {
+function showPlaybackError(node, message) {
   node.replaceChildren(document.createTextNode(message));
-  const safeWatchUrl = getHttpUrl(watchUrl);
-  if (safeWatchUrl) {
-    const link = document.createElement("a");
-    link.href = safeWatchUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.referrerPolicy = "no-referrer";
-    link.textContent = text.openFreeTv;
-    node.append(" ", link);
-  }
   node.hidden = false;
 }
 
