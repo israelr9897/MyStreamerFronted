@@ -1,0 +1,23 @@
+{
+  "name": "my-streamer-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --host localhost",
+    "build": "vite build",
+    "preview": "vite preview --host localhost",
+    "format": "prettier --write index.html src/main.js src/styles.css README.md AGENTS.md",
+    "format:check": "prettier --check index.html src/main.js src/styles.css README.md AGENTS.md"
+  },
+  "dependencies": {
+    "hls.js": "1.7.5"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "vite": "8.4.2"
+  }
+}

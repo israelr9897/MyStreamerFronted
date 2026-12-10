@@ -1,0 +1,101 @@
+﻿<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b10" />
+    <title>STREAM — כל השידורים במקום אחד</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="STREAM דף הבית"
+          ><span class="brand-mark"
+            ><svg viewBox="0 0 24 24">
+              <path
+                d="M8 5.8c0-.8.9-1.3 1.6-.9l9.2 5.5a1.8 1.8 0 0 1 0 3.1l-9.2 5.5c-.7.4-1.6-.1-1.6-.9V5.8Z"
+              /></svg></span
+          >STREAM</a
+        >
+        <nav class="nav">
+          <a class="active" href="#streams">שידורים</a
+          ><a href="#streams">קטגוריות</a><a href="#about">אודות</a>
+        </nav>
+        <div class="top-actions">
+          <button class="icon-btn" aria-label="התראות">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"
+              />
+            </svg>
+          </button>
+          <div class="profile" aria-label="פרופיל">S</div>
+        </div>
+      </header>
+      <main>
+        <section class="hero">
+          <div>
+            <div class="eyebrow"><i></i> הבית של השידורים החיים</div>
+            <h1>כל השידורים שלך,<br /><span>במקום אחד.</span></h1>
+            <p>בחר שידור, התרווח ותהיה בעניינים בזמן אמת.</p>
+          </div>
+          <div class="hero-note">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            צפייה חלקה מכל מכשיר
+          </div>
+        </section>
+        <section id="streams">
+          <div class="toolbar">
+            <div
+              class="filters"
+              id="filters"
+              role="group"
+              aria-label="סינון שידורים"
+            >
+              <button class="filter active" data-filter="all" type="button">
+                הכל
+              </button>
+            </div>
+            <label class="search"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" /></svg
+              ><input
+                id="search"
+                type="search"
+                placeholder="חיפוש שידור..."
+                aria-label="חיפוש שידור"
+            /></label>
+          </div>
+          <div class="section-heading">
+            <h2>בשידור עכשיו <span class="count" id="stream-count"></span></h2>
+            <button class="view-all" id="view-all" type="button">
+              כל השידורים ←
+            </button>
+          </div>
+          <div class="grid" id="grid">
+            <div class="empty" id="empty">טוען שידורים...</div>
+          </div>
+        </section>
+      </main>
+      <footer id="about" class="footer">
+        <span>© 2025 <strong>STREAM</strong> · כל השידורים במקום אחד</span>
+        <div class="footer-links">
+          <a href="#about">תנאי שימוש</a><a href="#about">פרטיות</a
+          ><a href="#about">צור קשר</a>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
