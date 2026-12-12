@@ -663,6 +663,11 @@ button {
   gap: 19px;
   margin-bottom: 22px;
 }
+@media (max-width: 600px) {
+  .category-streams {
+    grid-template-columns: 1fr;
+  }
+}
 .stream-cover {
   position: absolute;
   inset: 0;
@@ -723,3 +728,4 @@ button {
   color: #d4c3ff;
   text-decoration: underline;
 }
+
