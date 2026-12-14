@@ -155,7 +155,7 @@ function makeCard(stream) {
         video.src = url;
         await video.play();
       } else {
-        const { default: Hls } = await import("hls.js/light");
+        const { default: Hls } = await import("hls.js");
         if (!Hls.isSupported()) throw new Error("HLS is not supported");
         activeHls = new Hls();
         activeHls.loadSource(url);
